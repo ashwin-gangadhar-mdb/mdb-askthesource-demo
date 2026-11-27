@@ -6,6 +6,24 @@ This Terraform root expects an **existing Atlas project and cluster**. The Mongo
 
 The AgentCore runtimes use a VPC with private subnets and NAT egress. Manage Atlas Network Access yourself; `agentcore_nat_egress_ip` provides the egress IP after deployment. Allow the workstation for index setup too. Prefer specific IPs to `0.0.0.0/0`, which permits connections from the entire IPv4 internet. NAT Gateway charges apply while the stack is provisioned.
 
+## Architecture
+
+### Read and search path
+
+![Ask the Source read and search architecture](../../ask-the-source-agentic-rag-architecture.png)
+
+The deployed quickstart serves the UI from private S3 through CloudFront. Ask and chat requests pass through API Gateway to the BFF Lambda, which authenticates the user and supplies trusted `org_id` context to the AgentCore-hosted Strands agent. The agent calls MongoDB AI Search through MCP; text retrieval uses vector and full-text search against the existing `digital_asset_odv`, and Bedrock returns a grounded answer with source citations.
+
+The diagram also shows a Titan image-vector query path and optional reciprocal rank fusion. Those are target architecture paths, not part of this quickstart: image searches currently use text descriptions and metadata.
+
+### Asset intake and indexing target
+
+![Ask the Source asset intake and indexing architecture](../../ask-the-source-intake-architecture.drawio.png)
+
+This target write path accepts uploads through presigned S3 URLs, records intake jobs, and routes events through Kinesis to per-asset Step Functions enrichment workflows. Enriched records flow through Atlas Stream Processing into the shared `digital_asset_odv`, where text, image-vector, and full-text indexes support retrieval.
+
+This path is **not deployed by this Terraform quickstart**. The quickstart searches an ODV populated by an existing ingestion system or the optional illustrative sample records; it does not provision the intake Lambda, enrichment workflows, Kinesis consumers, or Atlas Stream Processing.
+
 ## Direct Terraform operation
 
 For maintainers only; the quickstart script coordinates these stages and image tags:
