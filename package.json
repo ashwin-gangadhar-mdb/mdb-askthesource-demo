@@ -1,0 +1,39 @@
+{
+  "name": "ask-the-source-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "quickstart": "bash scripts/quickstart.sh",
+    "build": "tsc -b && vite build",
+    "build:bff": "bash infra/aws/build-bff.sh",
+    "test:atlas": "node --test scripts/prepare-atlas-indexes.test.js scripts/quickstart.test.js infra/aws/destroy.test.mjs",
+    "test:bff": "node --test infra/aws/lambda/*.test.mjs",
+    "test:ui": "node --test src/*.test.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-agentcore": "^3.1165.0",
+    "@leafygreen-ui/badge": "^10.2.5",
+    "@leafygreen-ui/button": "^25.2.2",
+    "@leafygreen-ui/card": "^13.3.2",
+    "@leafygreen-ui/text-area": "^12.1.6",
+    "@leafygreen-ui/text-input": "^16.2.4",
+    "@leafygreen-ui/typography": "^22.2.5",
+    "mongodb": "^6.17.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  }
+}

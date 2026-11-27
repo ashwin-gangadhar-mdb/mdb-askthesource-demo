@@ -1,0 +1,66 @@
+atlas:
+  uri: ${ATLAS_URI}
+  database: ${ATLAS_DB:-publisher}
+  collection: ${ATLAS_COLLECTION:-digital_asset_odv}
+  vector_index: ${ATLAS_VECTOR_INDEX:-ask_source_text_autoembed}
+  search_index: ${ATLAS_SEARCH_INDEX:-ask_source_fulltext}
+  text_key: ${ATLAS_TEXT_KEY:-text}
+  embedding_key: ${ATLAS_EMBEDDING_KEY:-}
+  relevance_score_fn: ${ATLAS_RELEVANCE_FN:-}
+  dimensions: ${ATLAS_DIMENSIONS:--1}
+  vector_index_definition:
+    fields:
+      - type: autoEmbed
+        path: ${ATLAS_TEXT_KEY:-text}
+        model: ${EMBEDDINGS_MODEL:-voyage-4-lite}
+        modality: text
+      - type: filter
+        path: org_id
+      - type: filter
+        path: asset_type
+  search_index_definition:
+    mappings:
+      dynamic: false
+      fields:
+        text: { type: string }
+        title: { type: string }
+        description: { type: string }
+        org_id: { type: token }
+        asset_type: { type: token }
+        source_url: { type: string }
+        published_at: { type: date }
+
+embeddings:
+  provider: ${EMBEDDINGS_PROVIDER:-auto}
+  config:
+    model: ${EMBEDDINGS_MODEL:-voyage-4-lite}
+
+planner:
+  llm_provider: ${PLANNER_LLM_PROVIDER:-bedrock}
+  config:
+    model: ${PLANNER_MODEL:-}
+    temperature: ${PLANNER_TEMPERATURE:-0.1}
+  default_top_k: ${PLANNER_DEFAULT_TOP_K:-10}
+  enable_summarization: false
+
+retrieval:
+  default_strategy: ${RETRIEVAL_DEFAULT_STRATEGY:-hybrid}
+  hybrid:
+    vector_weight: ${RETRIEVAL_HYBRID_VECTOR_WEIGHT:-0.6}
+    fulltext_weight: ${RETRIEVAL_HYBRID_FULLTEXT_WEIGHT:-0.4}
+  vector:
+    num_candidates: ${RETRIEVAL_VECTOR_NUM_CANDIDATES:-100}
+  max_time_ms: ${RETRIEVAL_MAX_TIME_MS:-5000}
+  concurrency_limit: ${RETRIEVAL_CONCURRENCY_LIMIT:-5}
+
+server:
+  host: 0.0.0.0
+  port: 8000
+  mcp_host: ${MCP_HOST:-0.0.0.0}
+  mcp_port: ${MCP_PORT:-8000}
+  mcp_transport: streamable-http
+  log_level: ${LOG_LEVEL:-info}
+
+query_understanding:
+  field_aliases:
+    asset_type: [asset type, media type]

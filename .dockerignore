@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+node_modules
+dist
+graphify-out
+__pycache__
+*.py[cod]
+*.tsbuildinfo
+infra/aws/.terraform
+infra/aws/lambda/dist
+*.tfstate
+*.tfstate.*
+*.tfplan

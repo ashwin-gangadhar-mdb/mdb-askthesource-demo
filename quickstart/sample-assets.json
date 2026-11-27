@@ -1,0 +1,57 @@
+[
+  {
+    "asset_id": "quickstart-coastline-article-001",
+    "org_id": "quickstart-coastline",
+    "asset_type": "article",
+    "title": "A decade of flood defenses reshaped the Coastline",
+    "description": "Synthetic quickstart sample: a reported look at seawalls, wetlands, and neighborhoods affected by flood planning.",
+    "text": "Synthetic quickstart sample. After a major storm surge, Coastline communities debated seawalls, restored wetlands, and voluntary home buyouts. The sample plan combined all three approaches. This text is fictional and exists only to verify indexing and tenant-scoped retrieval.",
+    "source_url": "https://coastline.example.org/quickstart/flood-defenses",
+    "published_at": "2025-09-18T12:00:00.000Z",
+    "quickstart_sample": true
+  },
+  {
+    "asset_id": "quickstart-coastline-image-001",
+    "org_id": "quickstart-coastline",
+    "asset_type": "image",
+    "title": "Marsh restoration at the North Inlet",
+    "description": "Synthetic quickstart sample: an aerial photograph of tidal marsh restoration beside a protective seawall.",
+    "text": "Synthetic quickstart sample. North Inlet marsh restoration seawall flood protection aerial coastline.",
+    "source_url": "https://coastline.example.org/quickstart/north-inlet-image",
+    "published_at": "2025-07-08T09:30:00.000Z",
+    "quickstart_sample": true
+  },
+  {
+    "asset_id": "quickstart-coastline-article-002",
+    "org_id": "quickstart-coastline",
+    "asset_type": "article",
+    "title": "Who pays when a coastal home is bought out?",
+    "description": "Synthetic quickstart sample: residents and local officials explain voluntary relocation program tradeoffs.",
+    "text": "Synthetic quickstart sample. Voluntary buyouts offer homeowners a route away from repeated flooding. The sample describes grant eligibility, appraisals, moving costs, and neighborhood continuity. This text is fictional and is not publisher reporting.",
+    "source_url": "https://coastline.example.org/quickstart/coastal-buyout",
+    "published_at": "2025-06-22T14:15:00.000Z",
+    "quickstart_sample": true
+  },
+  {
+    "asset_id": "quickstart-metro-article-001",
+    "org_id": "quickstart-metro",
+    "asset_type": "article",
+    "title": "The transit line that connected three neighborhoods",
+    "description": "Synthetic quickstart sample: how a light-rail line changed commutes, businesses, and nearby housing.",
+    "text": "Synthetic quickstart sample. The East Branch light-rail extension opened after years of construction. Riders report shorter commutes and local businesses describe higher foot traffic. This text is fictional and exists only to verify tenant isolation.",
+    "source_url": "https://metro.example.org/quickstart/east-branch-opening",
+    "published_at": "2025-10-02T10:00:00.000Z",
+    "quickstart_sample": true
+  },
+  {
+    "asset_id": "quickstart-metro-image-001",
+    "org_id": "quickstart-metro",
+    "asset_type": "image",
+    "title": "Commuters board the East Branch train",
+    "description": "Synthetic quickstart sample: commuters board a light-rail train during morning service.",
+    "text": "Synthetic quickstart sample. Commuters train light rail East Branch station morning transit.",
+    "source_url": "https://metro.example.org/quickstart/east-branch-image",
+    "published_at": "2025-10-02T08:20:00.000Z",
+    "quickstart_sample": true
+  }
+]
