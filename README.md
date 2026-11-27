@@ -15,6 +15,24 @@ The local Compose demo, mock workers, and local API runtime have intentionally b
 
 This is the **read/search quickstart** over an existing Atlas project and cluster. By default it creates a separate `ask_source_quickstart.digital_asset_odv` database/collection and inserts clearly marked synthetic records so the search path is immediately testable. It does not create an Atlas cluster or implement the diagram's S3 asset-intake, Step Functions enrichment, Kinesis consumers, or Atlas Stream Processing write path.
 
+## Architecture
+
+### Read and search path
+
+![Ask the Source read and search architecture](ask-the-source-agentic-rag-architecture.png)
+
+The deployed quickstart serves the UI from private S3 through CloudFront. Ask and chat requests pass through API Gateway to the BFF Lambda, which authenticates the user and supplies trusted `org_id` context to the AgentCore-hosted Strands agent. The agent calls MongoDB AI Search through MCP. Text retrieval uses vector and full-text search against the existing `digital_asset_odv`; Bedrock returns a grounded answer with source citations.
+
+The diagram also shows a Titan image-vector query path and optional reciprocal rank fusion (RRF). These are target architecture paths, not part of this quickstart: image searches currently use text descriptions and metadata.
+
+### Asset intake and indexing target
+
+![Ask the Source asset intake and indexing architecture](ask-the-source-intake-architecture.drawio.png)
+
+The target write path accepts uploads through presigned S3 URLs, records intake jobs, and routes events through Kinesis to per-asset Step Functions enrichment workflows. Enriched records flow through Atlas Stream Processing into the shared `digital_asset_odv`, where text, image-vector, and full-text indexes support retrieval.
+
+This write path is **not deployed by this quickstart**. The quickstart searches an ODV populated by an existing ingestion system or the optional illustrative sample records; it does not provision the intake Lambda, enrichment workflows, Kinesis consumers, or Atlas Stream Processing. The UI's **Add an asset** section is a browser-only simulation of this flow.
+
 ## Prerequisites
 
 1. **MongoDB Atlas:** an existing project and cluster with a public connection endpoint and AutoEmbed support, plus a MongoDB database user with `readWrite` on the target database. The quickstart needs Search-index creation privileges even when sample seeding is disabled. Atlas clusters restricted to private endpoints/VPC peering are not supported by this NAT quickstart.
